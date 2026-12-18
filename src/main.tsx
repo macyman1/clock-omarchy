@@ -8,3 +8,5 @@ if (import.meta.env.MODE === 'spike') {
 } else {
   void import('./App').then(({ App }) => root.render(<App />))
 }
+
+if (import.meta.env.MODE === 'development') void import('./performance')

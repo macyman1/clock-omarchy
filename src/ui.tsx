@@ -1,3 +1,4 @@
+import { trace } from './trace'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useDragControls, useIsPresent, type HTMLMotionProps } from 'motion/react'
 import { createPortal } from 'react-dom'
@@ -106,7 +107,9 @@ export function Sheet({ title, close, leading, trailing, children, className = '
       drag={reduced ? false : 'y'} dragControls={drag} dragListener={false}
       dragConstraints={{top:0,bottom:0}} dragElastic={{top:.09,bottom:.85}}
       dragMomentum={false} dragTransition={{ bounceStiffness: 400, bounceDamping: 35 }}
+      onDragStart={() => trace('Drag', Infinity)}
       onDragEnd={(_, info) => {
+        trace('Drag', 500)
         if (info.offset.y > 125 || (info.offset.y > 10 && info.velocity.y > 550)) close()
       }}>
       <div className="sheet-head" onPointerDown={e => {

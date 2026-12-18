@@ -1,3 +1,4 @@
+import { trace } from './trace'
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react'
 import { Clock3, AlarmClock, Maximize2, Settings, Timer, Gauge, Binary } from 'lucide-react'
@@ -77,6 +78,7 @@ export function App() {
     document.documentElement.classList.toggle('reduced', reduced)
   }, [reduced])
   function choose(next: Tab) {
+    if (tab !== next) trace('Tabs', 600)
     setTab(old => old.tab === next ? old : { tab: next, direction: Math.sign(tabs.indexOf(next) - tabs.indexOf(old.tab)) })
   }
   useKeys(e => {

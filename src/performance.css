@@ -1,0 +1,17 @@
+.frame-overlay {
+  position: fixed;
+  z-index: 999;
+  top: 94px;
+  left: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--separator);
+  border-radius: 14px;
+  background: rgb(28 28 30 / 94%);
+  pointer-events: none;
+  contain: content;
+  color: var(--accent);
+  text-align: left;
+  font: 12px/1.4 monospace;
+}
+.frame-overlay pre { margin: 4px 0 0; font: inherit; }
+.frame-overlay strong { font: 600 14px/1.5 'Inter Variable', sans-serif; white-space: pre; }

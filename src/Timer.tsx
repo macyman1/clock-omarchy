@@ -1,3 +1,4 @@
+import { trace } from './trace'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { AlarmClock, Pause, Play, Plus, X } from 'lucide-react'
@@ -39,6 +40,11 @@ function RunningTimer({ timer }: { timer: Countdown }) {
     update()
     if (!paused) return frames(update)
   },[timer, paused])
+  useEffect(() => {
+    if (paused) return
+    trace('Ring', 10000)
+    return () => trace('Ring', 0)
+  }, [paused])
   const sec = Math.ceil(ms/1000)
   return <div className="countdown">
     <Ring draw reduced={reduced} paused={paused} fraction={() => remaining(timer) / timer.durationMs} />

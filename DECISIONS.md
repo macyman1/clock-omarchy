@@ -60,3 +60,9 @@
 ## Desktop widget and window controls
 
 Use the installed Omarchy titlebar plugin's per-window no_bar rule for the Clock app ID. The screenshot includes the area above the window because an ordinary app-only crop excludes compositor decorations. Put an original 178-pixel analog face in the upper-right corner of each screen on the Wayland bottom layer. The surface accepts no input and reserves no workspace. A separate Quickshell user service starts it at graphical login. Its hands use local system time and update once per second.
+
+## 9 · Motion and accessibility audit
+
+Ctrl+Shift+F in the development build displays rolling frame time and summaries for each interaction on the native Wayland surface. With the desktop widget enabled, three sampled tab changes recorded 37 intervals each at 59.97–60.06 fps with zero estimated misses. A sheet drag and its spring return recorded 61 intervals at 59.98 fps, p95 17 ms, zero misses. The running timer recorded 601 intervals at 59.99 fps, p95 18 ms, zero misses. An earlier pass across five tab changes had three estimated misses. These statistics describe the measured runs. See the [interaction capture](docs/captures/09-drag.png).
+
+The one-hour real-time stopwatch and timer test completed with a maximum absolute error of 2.548 ms. Checked a private logind suspend/resume sequence with both deadlines crossed while the engine was stopped. Physical laptop suspend remains unverified.
