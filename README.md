@@ -49,7 +49,7 @@ Settings include 12- or 24-hour time, optional seconds, and reduced motion. The 
 
 The user service runs separately from the window. Alarms and timers can ring and show an alert even when the app window is closed. **They don’t wake a suspended laptop**; the service checks overdue alerts when the system resumes.
 
-The optional analog widget sits behind windows in the upper-right corner of each screen. Turning it off doesn’t stop alarms or timers.
+The optional analog widget starts in the upper-right corner of each screen, behind application windows. Drag its face to move it. To resize it, scroll over the face or drag the lower-right arrow that appears on hover. The widget remembers its position and size for each display. Turning it off doesn’t stop alarms or timers.
 
 ```sh
 # Hide the desktop widget
