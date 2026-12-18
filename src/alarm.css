@@ -1,0 +1,56 @@
+.alarms-page { height: 100%; display: flex; flex-direction: column; margin: auto; padding: clamp(22px,5vh,68px) var(--gutter) 0; max-width: 790px; }
+.alarms-head { padding-bottom: 19px; }
+.alarms-head h1 { margin-bottom: 3px; font-size: clamp(30px,7vw,40px); }
+.next-ring { display: block; color: var(--secondary); font-size: clamp(14px,3.4vw,17px); letter-spacing: -.02em; }
+.alarm-list { min-height: 0; position: relative; }
+.alarm-list:not(:empty) { flex: 1; padding-bottom: 20px; }
+.alarm-row { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--separator); }
+.alarm-content { width: 100%; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.alarm-row .minus-button { position: absolute; left: 1px; z-index: 1; }
+.alarm-open { flex: 1; min-width: 0; justify-content: flex-start; text-align: left; padding-block: clamp(14px,2.3vh,28px); }
+.alarm-open:focus-visible { outline-offset: -2px; }
+.alarm-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.alarm-digits { font-size: clamp(48px,12vw,66px); font-weight: 205; line-height: 1.06; letter-spacing: -.054em; }
+.alarm-digits .period { font-size: .4em; font-weight: 350; }
+.alarm-detail { letter-spacing: -.02em; font-weight: 430; display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; row-gap: 3px; }
+.alarm-detail > span { overflow-wrap: anywhere; }
+.alarm-detail small { font-size: 14px; font-weight: 400; color: var(--secondary); }
+.empty-alarms { height: 82%; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.empty-alarms > svg { color: var(--secondary); }
+.new-alarm { background: var(--accent); color: black; min-height: 46px; padding: 0 22px; font-size: 16px; font-weight: 550; border-radius: 26px; }
+.alarm-editor .sheet-body { padding-top: 0; }
+.alarm-time { --step: 47px; height: calc(var(--step)*4.9); padding-inline: 8%; }
+.alarm-time .wheel-value { font-size: calc(var(--step)*.82); }
+.alarm-colon { font-size: 35px; font-weight: 300; margin-top: -6px; }
+.repeat-line { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin: 7px 1px 12px; font-size: 15px; font-weight: 480; }
+.repeat-line small { color: var(--secondary); font-size: 13px; font-weight: 400; }
+.weekdays { display: flex; justify-content: space-between; margin-bottom: 22px; gap: 4px; }
+.weekdays .press { border-radius: 50%; width: min(10vw,44px); aspect-ratio: 1; background: var(--raised-2); font-size: 15px; font-weight: 500; }
+.weekdays [aria-pressed=true] { color: black; background: var(--accent); }
+.alarm-editor input { text-align: right; flex: 1; height: 33px; border-radius: 5px; padding-inline: 4px; }
+.snooze-option { gap: 8px; }
+.snooze-option > span { margin-right: auto; }
+.stepper { display: flex; align-items: center; gap: 1px; background: var(--raised); border-radius: 20px; font-size: 14px; margin-right: 5px; }
+.stepper > span { min-width: 52px; text-align: center; }
+.stepper .symbol-button { width: 32px; height: 32px; }
+.delete-alarm { min-height: 47px; width: 100%; background: var(--raised-2); border-radius: 16px; margin-top: 13px; }
+.ringing { background: black; width: 100%; height: 100%; position: fixed; inset: 0; max-width: none; max-height: none; margin: 0; color: white; border: 0; padding: 0; }
+.ringing::backdrop { background: black; }
+.alert-content { min-height: 100%; padding: 9vh 5vw 6vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(3vh,24px); }
+.bell-ripple { display: grid; place-items: center; border-radius: 50%; width: clamp(64px,10vh,104px); aspect-ratio: 1; background: var(--raised); position: relative; margin-bottom: 2vh; }
+.bell-ripple span { position: absolute; border-radius: inherit; border: 2px solid white; inset: 0; }
+.ringing h1 { overflow-wrap: anywhere; font-size: clamp(21px, 3vh, 32px); text-align: center; line-height: 1.2; }
+.ringing .local-digits { font-size: min(26vw,26vh); }
+.ringing .local-digits.with-period { font-size: min(23vw,26vh); }
+.alert-actions { display: flex; flex-direction: column; gap: 14px; margin-top: 4vh; align-items: center; }
+.alert-action { width: min(70vw,270px); height: clamp(48px,7vh,66px); font-size: 19px; font-weight: 540; border-radius: 34px; background: var(--raised-2); }
+.alert-primary { background: white; color: black; }
+@media (max-height: 690px) {
+  .alarm-time { --step: 43px; height: calc(var(--step)*4.25); }
+  .weekdays { margin-bottom: 14px; }
+  .alarm-editor .option { min-height: 46px; padding-block: 6px; }
+}
+@media (max-height: 575px) {
+  .alarm-time { --step: 38px; height: calc(var(--step)*3.2); }
+  .alarm-editor .weekdays button { width: 34px; }
+}

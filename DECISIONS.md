@@ -34,3 +34,9 @@
 - Timer duration ranges from 1 second to 99:59:59. Start at 5 minutes. The nine-slot wheels recycle labels and vary their transform and opacity around the selected row. Direct entry, arrows, Home/End and Page Up/Down supplement drag and wheel input.
 - Keep one large ring and list additional timers below or to the right. Select a timer to enlarge it. Each has independent pause/resume and cancellation. Bound the simultaneous timer count to 32. N opens another timer while one is active and focuses duration entry when idle.
 - Checked mouse scrolling, typing, drag, presets and two concurrent timers. Switching away from a paused timer and back revealed a partial draw-in; paused rings now restore directly to the saved fraction. Verified again with the 1-minute timer paused at 00:59 and another 10-minute timer running.
+
+## 6 · Alarms
+
+- No sample alarms ship with the app. The editor opens at the next whole minute. Empty weekday selection means once. Other selections use Monday = 0 through Sunday = 6. Snooze starts at nine minutes and can be switched off or adjusted to 1–30 minutes.
+- A focused row can be deleted with Delete. Edit slides all rows over to reveal separate minus buttons. An active alert gets its own modal over any open sheet. Escape acknowledges and stops the active alert.
+- Entered 07:30 on weekdays, 19:00 once and 09:15 on weekends, then checked sorting, toggle and minus-button deletion in the test session. Screenshots show these test entries. The temporary view model is replaced in phase 7.

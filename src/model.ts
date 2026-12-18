@@ -41,3 +41,35 @@ export type TimerControls = {
   create: (durationMs: number, sound: Sound) => Promise<number>
   control: (id:number, action:TimerAction) => void
 }
+
+export type AlarmInput = {
+  hour: number
+  minute: number
+  days: number[]
+  label: string
+  sound: Sound
+  snooze: number
+}
+export type Alarm = AlarmInput & {
+  id: number
+  enabled: boolean
+  nextMs: number | null
+  snoozeUntil: number | null
+}
+export type AlarmControls = {
+  alarms: Alarm[]
+  save: (data: AlarmInput, id?: number) => Promise<boolean>
+  enable: (id: number, enabled: boolean) => void
+  remove: (id: number) => void
+}
+export type Alert = {
+  id: number
+  kind: 'alarm' | 'timer'
+  sourceId: number
+  label: string
+  sound: Sound
+  snooze: number
+  durationMs: number
+  firedMs: number
+}
+export type AlertAction = 'snooze' | 'stop' | 'repeat'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { type Watch, type WatchAction, type Countdown, type TimerControls } from './model'
+import { type Alarm, type AlarmControls, type Alert, type AlertAction, type Watch, type WatchAction, type Countdown, type TimerControls } from './model'
 import { monotonicNow } from './time'
 
 export function usePrototype() {
@@ -31,5 +31,20 @@ export function usePrototype() {
       return {...t, since:now}
     }))
   }
-  return { watch, onWatch, timer }
+  const [alarms, setAlarms] = useState<Alarm[]>([])
+  const [alert] = useState<Alert | null>(null)
+  const act = (_id:number, _action:AlertAction) => {}
+  const alarm:AlarmControls = {
+    alarms,
+    save: async (fields,id) => {
+      const next = new Date()
+      next.setHours(fields.hour,fields.minute,0,0)
+      while (next.getTime() <= Date.now() || (fields.days.length && !fields.days.includes((next.getDay()+6)%7))) next.setDate(next.getDate()+1)
+      setAlarms(all => [...all.filter(a=>a.id!==id), {...fields, id:id??Date.now(), nextMs: +next, snoozeUntil:null, enabled:true}])
+      return true
+    },
+    remove:id=>setAlarms(all => all.filter(a=>a.id!==id)),
+    enable:(id,enabled)=>setAlarms(all => all.map(a => a.id===id ? {...a, enabled} : a))
+  }
+  return { watch, onWatch, timer, alarm, alert, act }
 }

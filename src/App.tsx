@@ -9,6 +9,8 @@ import { Preferences } from './Settings'
 import { Clock } from './Clock'
 import { Stopwatch } from './Stopwatch'
 import { Timers } from './Timer'
+import { Alarms } from './Alarm'
+import { AlertView } from './Alert'
 import { usePrototype } from './prototype'
 import { useFullscreen } from './time'
 
@@ -62,13 +64,13 @@ const panels = {
 }
 
 export function App() {
-  const {watch, onWatch, timer} = usePrototype()
+  const {watch, onWatch, timer, alarm, alert, act} = usePrototype()
   const [settings, setSettings] = useState(defaults)
   const [{tab,direction}, setTab] = useState<{tab:Tab, direction:number}>({tab:'Clock', direction:1})
   const [modalCount, setModalCount] = useState(0)
   const [prefs, setPrefs] = useState(false)
   const [standby, setStandby] = useState(false)
-  useFullscreen(standby)
+  useFullscreen(standby || !!alert)
   const modal = useCallback((open: boolean) => setModalCount(n => n + (open ? 1 : -1)), [])
   const systemReduced = useReducedMotion()
   const reduced = settings.reducedMotion || Boolean(systemReduced)
@@ -100,12 +102,13 @@ export function App() {
             <motion.div key={tab} className="screen" variants={panels}
               custom={reduced ? 0 : direction} transition={reduced ? fade : smooth}
               initial="enter" animate="active" exit="exit">
-              {tab === 'Clock' ? <Clock /> : tab === 'Stopwatch' ? <Stopwatch watch={watch} onWatch={onWatch} /> : tab === 'Timer' ? <Timers {...timer} /> : <h1>{tab}</h1>}
+              {tab === 'Clock' ? <Clock /> : tab === 'Stopwatch' ? <Stopwatch watch={watch} onWatch={onWatch} /> : tab === 'Timer' ? <Timers {...timer} /> : <Alarms {...alarm} />}
             </motion.div>
           </AnimatePresence>
         </main>
       </motion.div>
       <AnimatePresence>{prefs && <Preferences close={() => setPrefs(false)} />}</AnimatePresence>
+      {alert && <AlertView alert={alert} act={act} />}
     </MotionConfig>
   </UIContext.Provider>
 }
