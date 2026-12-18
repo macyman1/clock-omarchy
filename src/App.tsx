@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react'
-import { Clock3, AlarmClock, Settings, Timer } from 'lucide-react'
+import { Clock3, AlarmClock, Maximize2, Settings, Timer } from 'lucide-react'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { isTauri } from '@tauri-apps/api/core'
 import { tabs, defaults, type Tab } from './model'
 import { fade, IconButton, Press, smooth, snappy, UIContext, useKeys, useUI } from './ui'
 import { Preferences } from './Settings'
-import { Digits } from './Digits'
-import { two, useWallTime } from './time'
+import { Clock } from './Clock'
+import { useFullscreen } from './time'
 
 function CountdownIcon() {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -17,8 +17,11 @@ function CountdownIcon() {
 const icons = [Clock3, AlarmClock, Timer, CountdownIcon]
 
 function Navigation({ tab, choose, preferences }: { tab: Tab, choose: (t: Tab) => void, preferences: () => void }) {
-  const { reduced } = useUI()
+  const { reduced, setStandby } = useUI()
   return <header className="topbar">
+    {tab === 'Clock' && <IconButton className="expand" label="StandBy (F)" onClick={() => setStandby(true)}>
+      <Maximize2 size={20} strokeWidth={1.65} />
+    </IconButton>}
     <div className="tabbar" role="tablist" aria-label="Clock tools"
       onKeyDown={e => {
         if (!['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return
@@ -46,17 +49,6 @@ function Navigation({ tab, choose, preferences }: { tab: Tab, choose: (t: Tab) =
   </header>
 }
 
-function LocalTime() {
-  const { settings, reduced } = useUI()
-  const now = new Date(useWallTime())
-  return <div className="grid h-full place-content-center text-center">
-    <div className="hero">
-      <Digits reduced={reduced} text={[two(settings.hour24 ? now.getHours() : now.getHours() % 12 || 12), two(now.getMinutes()), ...(settings.seconds ? [two(now.getSeconds())] : [])].join(':')} />
-    </div>
-    <div className="secondary">{now.toLocaleDateString('en-US', { dateStyle:'full' })}</div>
-  </div>
-}
-
 const panels = {
   enter: (d: number) => ({ opacity: 0, x: d * 24, scale: d ? .98 : 1 }),
   active: { opacity: 1, x: 0, scale: 1 },
@@ -69,6 +61,7 @@ export function App() {
   const [modalCount, setModalCount] = useState(0)
   const [prefs, setPrefs] = useState(false)
   const [standby, setStandby] = useState(false)
+  useFullscreen(standby)
   const modal = useCallback((open: boolean) => setModalCount(n => n + (open ? 1 : -1)), [])
   const systemReduced = useReducedMotion()
   const reduced = settings.reducedMotion || Boolean(systemReduced)
@@ -92,7 +85,7 @@ export function App() {
     reduced, modal, standby, setStandby
   }}>
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'} transition={reduced ? fade : snappy}>
-      <motion.div className="base" initial={false} transition={reduced ? fade : smooth}
+      <motion.div className="base" inert={standby} initial={false} transition={reduced ? fade : smooth}
         animate={{scale:modalCount && !reduced ? .97 : 1, opacity:modalCount ? .76 : 1}}>
         <Navigation tab={tab} choose={choose} preferences={() => setPrefs(true)} />
         <main className="screens" id="screen" role="tabpanel" aria-labelledby={'tab-' + tabs.indexOf(tab)}>
@@ -100,7 +93,7 @@ export function App() {
             <motion.div key={tab} className="screen" variants={panels}
               custom={reduced ? 0 : direction} transition={reduced ? fade : smooth}
               initial="enter" animate="active" exit="exit">
-              {tab === 'Clock' ? <LocalTime /> : <h1>{tab}</h1>}
+              {tab === 'Clock' ? <Clock /> : <h1>{tab}</h1>}
             </motion.div>
           </AnimatePresence>
         </main>

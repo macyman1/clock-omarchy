@@ -16,3 +16,9 @@
 - Start in 24-hour time, matching the installed Omarchy clock. Offer 12-hour time, seconds and reduced motion in Settings. The system preference takes priority over the in-app motion setting.
 - Use the native modal dialog for focus containment and focus return, with a custom monochrome surface, Motion drag handle, and isolated backdrop. The keyboard can switch tabs by number or with arrows from the tab bar. The initial shell uses in-memory preferences until the shared engine is connected.
 - Use explicit component names for SVG progress arcs. The spike exposed a name collision with Tailwind's ring utility. Scope screenshots to Clock in either Hyprland or a test Wayland session.
+
+## 3 · Clock and world time
+
+- Bundle 418 public-domain IANA zone.tab city entries and UTC. Regenerate with `node scripts/zones.mjs`. Use Intl for offsets on the selected date and preserve non-integer hours. A few familiar city aliases lead to their representative IANA zone. The initial list is London, New York and Tokyo. Day faces use local 06:00–17:59 and invert at night, with no location or sunrise service.
+- The large analog face uses a 202-unit SVG with an explicit transform origin. Negative viewBox coordinates displaced the hands on this WebKit build. Checked both sizes after correcting this.
+- Use draggable city rows with Edit buttons and Alt+Arrow keys as alternatives. Verified a pointer reorder, a sheet flick, search for Kathmandu (+15 minutes from India), F/Escape, fullscreen state and 460×740, 950×1050 and 1920×1080 output. StandBy is always digital for distance reading. Fit the clock and list side by side on wide windows.

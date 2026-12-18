@@ -44,3 +44,19 @@ export function useWallTime(period = 1000) {
   }, [period])
   return now
 }
+
+export function useFullscreen(active: boolean) {
+  useEffect(() => {
+    if (!active || !('__TAURI_INTERNALS__' in window)) return
+    let canceled = false
+    let restore = () => {}
+    void import('@tauri-apps/api/window').then(async ({ getCurrentWindow }) => {
+      const w = getCurrentWindow()
+      if (await w.isFullscreen() || canceled) return
+      await w.setFullscreen(true)
+      restore = () => { void w.setFullscreen(false) }
+      if (canceled) restore()
+    })
+    return () => { canceled = true; restore() }
+  }, [active])
+}

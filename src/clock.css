@@ -1,0 +1,68 @@
+.expand { position: absolute; left: clamp(6px, (100vw - var(--bar-w) - 72px) / 4, 44px); color: var(--secondary); }
+.clock-page { max-width: 1500px; height: 100%; margin: auto; padding: 0 var(--gutter); display: flex; flex-direction: column; }
+.local { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px,1.4vh,14px); min-height: 0; flex: 0 0 42%; padding-block: 18px; }
+.local-swap { display: grid; width: 100%; height: min(24vh, 215px); perspective: 800px; }
+.local-swap:not(.has-face) { height: min(16vh, 146px); }
+.local-swap::after { display: none; }
+.face-surface { display: flex; justify-content: center; align-items: center; position: absolute; inset: 0; backface-visibility: hidden; }
+.local-digits { display: inline-flex; align-items: baseline; font-size: min(26vw, 13.5vh, 124px); }
+.local-digits.with-seconds { font-size: min(20.8vw, 13.5vh, 99px); }
+.local-digits.with-period.with-seconds { font-size: min(18vw, 13.5vh, 92px); }
+.period { font-weight: 420; font-size: .32em; letter-spacing: -.025em; margin-left: .28em; }
+.local-digits .period { align-self: center; margin-top: 1.55em; font-size: .27em; }
+.calendar-date { color: var(--secondary); font-size: clamp(16px,3.8vw,21px); letter-spacing: -.028em; }
+.analog { height: 100%; max-width: 100%; aspect-ratio: 1; overflow: visible; }
+.analog line, .analog g[style] { transform-box: view-box; transform-origin: 101px 101px; }
+.mini-face { width: clamp(46px, 12vw, 64px); height: auto; flex: none; }
+.day-face { color: #000; }
+.world { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.list-head { display: flex; flex: none; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--separator); }
+.list-head h2 { font-size: clamp(23px,5.3vw,29px); letter-spacing: -.04em; }
+.world-list { min-height: 0; flex: 1; padding-bottom: 12px; }
+.city-line { position: relative; background: black; cursor: grab; touch-action: pan-x; border-bottom: 1px solid var(--separator); }
+.city-line:last-child { border-bottom-color: transparent; }
+.city-line:focus-visible, .search-row:focus-visible { outline-offset: -2px; border-radius: 12px; }
+.city-line:active { cursor: grabbing; }
+.world-row { display: flex; align-items: center; gap: clamp(11px, 3vw, 19px); min-height: clamp(83px,13.2vh,119px); border-radius: 14px; position: relative; }
+.world-row::after { content: ''; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; background: white; opacity: 0; transition: opacity .15s ease-out; }
+.world-row:active::after { opacity: .065; }
+.city-info { font-size: clamp(18px,4.3vw,22px); font-weight: 500; letter-spacing: -.035em; flex: 1; min-width: 0; }
+.city-info div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.city-info small { display: block; line-height: 1.25; margin-top: 4px; font-size: clamp(11px, 2.8vw, 14px); color: var(--secondary); letter-spacing: -.008em; font-weight: 400; }
+.city-time { font-size: clamp(32px,8.5vw,48px); letter-spacing: -.05em; font-weight: 230; white-space: nowrap; }
+.minus-button { width: 25px; height: 25px; color: white; background: var(--danger); }
+.add-city { background: var(--raised); padding: 15px; border-radius: 16px; margin-block: 16px; }
+.cities-sheet { height: min(690px,93vh); }
+.cities-sheet .sheet-body { display: flex; flex-direction: column; }
+.search-field { display: flex; flex-shrink: 0; align-items: center; background: var(--raised-2); border-radius: 14px; padding-inline: 12px 4px; gap: 8px; color: var(--secondary); height: 42px; margin: 0 2px 8px; }
+.search-field:focus-within { outline: 2px solid var(--accent); }
+.search-field input { flex: 1; color: white; outline: none; }
+.city-results { min-height: 0; }
+.search-row { text-align: left; width: 100%; min-height: 49px; border-bottom: 1px solid var(--separator); padding: 8px; display: flex; align-items: center; justify-content: space-between; }
+.search-row:hover { background: var(--raised-2); }
+.no-results { margin: 40px auto; text-align: center; color: var(--secondary); }
+.standby { position: fixed; z-index: 10; inset: 0; background: black; display: grid; place-items: center; }
+.exit-standby { position: absolute; right: 25px; top: 25px; color: var(--secondary); }
+@media (max-height: 620px) {
+  .local { flex-basis: 39%; gap: 2px; }
+  .world-row { min-height: 76px; }
+}
+@media (min-width: 810px) {
+  .clock-page { flex-direction: row; gap: clamp(36px, 6vw, 110px); align-items: center; }
+  .local { flex: 1.1; min-width: 0; }
+  .world { flex: 1; min-width: 0; max-height: 85%; }
+  .world-list { flex: 0 1 auto; }
+  .local-swap { height: min(39vw, 56vh, 500px); }
+  .local-swap:not(.has-face) { height: min(16vw, 25vh); }
+  .local-digits { font-size: min(14vw, 214px); }
+  .local-digits.with-seconds { font-size: min(10vw, 151px); }
+  .local-digits.with-period.with-seconds { font-size: min(8.8vw, 132px); }
+  .world-row { min-height: clamp(94px, 12.4vh, 142px); }
+  .mini-face { width: clamp(47px, 5.5vw, 72px); }
+  .city-time { font-size: clamp(34px, 3.8vw, 52px); }
+}
+
+.standby .local-digits { font-size: min(33vw, 76vh); }
+.standby .local-digits.with-period { font-size: min(29vw, 76vh); }
+.standby .local-digits.with-seconds { font-size: min(22vw, 76vh); }
+.standby .local-digits.with-period.with-seconds { font-size: min(19vw, 76vh); }
