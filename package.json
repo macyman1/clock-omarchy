@@ -1,0 +1,29 @@
+{
+  "name": "omarchy-clock",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "npm run build -- --mode development && cargo run --manifest-path src-tauri/Cargo.toml",
+    "spike": "tsc --noEmit && vite build --mode spike && cargo run --manifest-path src-tauri/Cargo.toml"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tauri-apps/api": "^2.13.0",
+    "lucide-react": "^1.94.0",
+    "motion": "^12.43.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

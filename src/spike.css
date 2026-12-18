@@ -1,0 +1,5 @@
+.spike { height: 100dvh; display:grid; place-items:center; align-content:center; gap:36px; }
+.spike h1 { font-weight:600; font-size:24px; }
+.spike-dial { width:min(360px, 80vw, 62vh); aspect-ratio:1; position: relative; display:grid; place-items:center; }
+.spike .digits { font-size:min(96px, 21vw, 16vh); font-weight:155; }
+.spike output { font-size:15px; color:rgba(235,235,245,.6); }

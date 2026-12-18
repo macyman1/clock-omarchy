@@ -1,0 +1,46 @@
+import { useEffect, useState } from 'react'
+
+export const two = (n: number) => String(n).padStart(2, '0')
+
+// Stop asking for frames entirely while the window is hidden.
+export function frames(paint: (now: number) => void) {
+  let id = 0
+  function tick(now: number) {
+    id = requestAnimationFrame(tick)
+    paint(now)
+  }
+  function visibility() {
+    cancelAnimationFrame(id)
+    if (!document.hidden) id = requestAnimationFrame(tick)
+  }
+  document.addEventListener('visibilitychange', visibility)
+  visibility()
+  return () => {
+    document.removeEventListener('visibilitychange', visibility)
+    cancelAnimationFrame(id)
+  }
+}
+
+// Reschedule from the current clock boundary after every wake, including resume.
+export function useWallTime(period = 1000) {
+  const [now, set] = useState(Date.now)
+  useEffect(() => {
+    let id = 0
+    function wake() {
+      clearTimeout(id)
+      if (document.hidden) return
+      const instant = Date.now()
+      set(instant)
+      id = window.setTimeout(wake, period - instant % period + 2)
+    }
+    document.addEventListener('visibilitychange', wake)
+    window.addEventListener('focus', wake)
+    wake()
+    return () => {
+      clearTimeout(id)
+      document.removeEventListener('visibilitychange', wake)
+      window.removeEventListener('focus', wake)
+    }
+  }, [period])
+  return now
+}

@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+:root {
+  --accent: #fff;
+  --raised-2: #2c2c2e;
+  font-family: "Inter Variable", sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: #000;
+  color: white;
+}
+body { margin: 0; }
+.progress-arc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.digits > span { display: inline-flex; align-items: center; vertical-align: middle; }
+.digit, .colon {
+  display: inline-grid; place-items: center; line-height: 1.18;
+  overflow: hidden; height: 1.18em; width: .59em;
+}
+.digit > span { grid-area: 1 / 1; }
+.colon { width: .245em; transform: translateY(-.065em); }

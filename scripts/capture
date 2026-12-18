@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Capture only Clock and refuse if another window has focus.
+set -euo pipefail
+file=${1:?Supply a destination PNG}
+if [[ -n ${SWAYSOCK:-} ]]; then
+    geometry=$(swaymsg -rt get_tree | jq -er '.. | objects | select(.focused == true and .app_id == "omarchy-clock") | .rect | "\(.x),\(.y) \(.width)x\(.height)"')
+else
+    geometry=$(hyprctl -j activewindow | jq -er 'select(.class == "omarchy-clock") | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')
+fi
+grim -g "$geometry" "$file"
+magick identify -format '%f %wx%h · sample (12,12) %[pixel:p{12,12}]\n' "$file"
