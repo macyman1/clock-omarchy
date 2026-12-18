@@ -10,3 +10,9 @@
 - Use a private Sway output only for repeatable layout checks and input tests. Measure on eDP-1 under Hyprland. Keep the desktop’s fractional scale, font scaling and global window rules intact. Scope captures to the focused Clock surface.
 - Window rule reference: [Hyprland’s window rules](https://wiki.hypr.land/configuring/core/rules/window-rules/). Use the [Tauri CSP](https://v2.tauri.app/security/csp/) for embedded local files and [window-scoped permissions](https://v2.tauri.app/reference/acl/capability/).
 - **Keep Tauri.** [Native spike](docs/captures/01-spike.png) on WebKitGTK 2.54.3, 460×668 Wayland window, 505×734 CSS viewport with system font scale. The 600 intervals averaged 16.67 ms (59.99 fps), p95 17 ms, maximum 20 ms, 0 estimated misses. Screenshot sample at (12,12) was RGB 0,0,0.
+
+## 2 · Shell
+
+- Start in 24-hour time, matching the installed Omarchy clock. Offer 12-hour time, seconds and reduced motion in Settings. The system preference takes priority over the in-app motion setting.
+- Use the native modal dialog for focus containment and focus return, with a custom monochrome surface, Motion drag handle, and isolated backdrop. The keyboard can switch tabs by number or with arrows from the tab bar. The initial shell uses in-memory preferences until the shared engine is connected.
+- Use explicit component names for SVG progress arcs. The spike exposed a name collision with Tailwind's ring utility. Scope screenshots to Clock in either Hyprland or a test Wayland session.
