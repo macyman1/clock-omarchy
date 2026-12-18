@@ -28,3 +28,9 @@
 - Display elapsed time with a static tabular readout. Only the DOM text and needle transforms are updated while running. The dial shows 60 seconds, a 30-minute subdial and the current lap hand.
 - Keep split timestamps, derive individual laps by subtraction, and rank only completed laps. Ties with no distinct fastest and slowest stay white. Stop preserves the current split, Start continues it, and Reset is available when stopped. Bound storage to 1,000 laps.
 - Checked Start, Lap, Stop, Reset, the face toggle and red/green rankings using real keyboard input. Portrait tiles keep the laps beneath the controls. Wide landscape windows put them to the right.
+
+## 5 · Timer
+
+- Timer duration ranges from 1 second to 99:59:59. Start at 5 minutes. The nine-slot wheels recycle labels and vary their transform and opacity around the selected row. Direct entry, arrows, Home/End and Page Up/Down supplement drag and wheel input.
+- Keep one large ring and list additional timers below or to the right. Select a timer to enlarge it. Each has independent pause/resume and cancellation. Bound the simultaneous timer count to 32. N opens another timer while one is active and focuses duration entry when idle.
+- Checked mouse scrolling, typing, drag, presets and two concurrent timers. Switching away from a paused timer and back revealed a partial draw-in; paused rings now restore directly to the saved fraction. Verified again with the 1-minute timer paused at 00:59 and another 10-minute timer running.

@@ -1,0 +1,25 @@
+.drum {
+  --step: 51px; position: relative; width: 100%; height: calc(var(--step)*5); flex: none;
+  display: flex; align-items: center; justify-content: center; isolation: isolate;
+}
+.drum::before { content: ''; position: absolute; inset-inline: 0; height: var(--step); background: var(--raised); border-radius: 14px; z-index: -1; }
+.sheet .drum::before { background: var(--raised-2); }
+.wheel {
+  position: relative; flex: 1; height: 100%; cursor: grab; touch-action: none; border-radius: 14px;
+  -webkit-user-select: none; user-select: none; overflow: hidden;
+}
+.wheel:focus-visible { outline-offset: -2px; }
+.wheel.dragging { cursor: grabbing; }
+.wheel-value, .unit {
+  pointer-events: none; position: absolute; top: calc(50% - var(--step)*.5); height: var(--step);
+  display: flex; align-items: center;
+}
+.wheel-value { justify-content: center; width: 100%; font-size: calc(var(--step)*.76); font-weight: 330; letter-spacing: -.045em; }
+.wheel:has(.unit) .wheel-value { padding-right: 23%; }
+.unit { left: 64%; font-size: 15px; font-weight: 500; letter-spacing: -.025em; margin-top: 3px; }
+@media (max-width: 408px) {
+  .wheel-value { font-size: calc(var(--step)*.65); }
+  .unit { left: 67%; font-size: 13px; }
+}
+@media (max-height: 690px) { .drum { --step: 44px; } }
+@media (max-height: 580px) { .drum { --step: 38px; height: calc(var(--step)*3.5); } }

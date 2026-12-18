@@ -68,3 +68,9 @@ export function stopwatchText(ms: number) {
   const hours = Math.floor(cs / 360000)
   return (hours ? two(hours) + ':' : '') + two(Math.floor(cs / 6000) % 60) + ':' + two(Math.floor(cs / 100) % 60) + '.' + two(cs % 100)
 }
+
+export function countdownText(ms: number) {
+  const seconds = Math.ceil(Math.max(0,ms)/1000)
+  const hours = Math.floor(seconds/3600)
+  return (hours ? two(hours) + ':' : '') + two(Math.floor(seconds/60) % 60) + ':' + two(seconds % 60)
+}

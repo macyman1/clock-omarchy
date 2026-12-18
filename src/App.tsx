@@ -8,6 +8,7 @@ import { fade, IconButton, Press, smooth, snappy, UIContext, useKeys, useUI } fr
 import { Preferences } from './Settings'
 import { Clock } from './Clock'
 import { Stopwatch } from './Stopwatch'
+import { Timers } from './Timer'
 import { usePrototype } from './prototype'
 import { useFullscreen } from './time'
 
@@ -61,7 +62,7 @@ const panels = {
 }
 
 export function App() {
-  const {watch, onWatch} = usePrototype()
+  const {watch, onWatch, timer} = usePrototype()
   const [settings, setSettings] = useState(defaults)
   const [{tab,direction}, setTab] = useState<{tab:Tab, direction:number}>({tab:'Clock', direction:1})
   const [modalCount, setModalCount] = useState(0)
@@ -99,7 +100,7 @@ export function App() {
             <motion.div key={tab} className="screen" variants={panels}
               custom={reduced ? 0 : direction} transition={reduced ? fade : smooth}
               initial="enter" animate="active" exit="exit">
-              {tab === 'Clock' ? <Clock /> : tab === 'Stopwatch' ? <Stopwatch watch={watch} onWatch={onWatch} /> : <h1>{tab}</h1>}
+              {tab === 'Clock' ? <Clock /> : tab === 'Stopwatch' ? <Stopwatch watch={watch} onWatch={onWatch} /> : tab === 'Timer' ? <Timers {...timer} /> : <h1>{tab}</h1>}
             </motion.div>
           </AnimatePresence>
         </main>

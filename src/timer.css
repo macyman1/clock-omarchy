@@ -1,0 +1,53 @@
+.timer-page {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  height: 100%; padding: 16px var(--gutter) clamp(18px, 4vh, 52px); max-width: 1350px; margin: auto;
+  --diameter: min(78vw, 49vh, 480px);
+}
+.timer-stage { width: min(100%, 525px); min-height: 0; display: flex; flex-direction: column; gap: clamp(18px, 5vh, 52px); }
+.timer-stage-content { position: relative; display: flex; align-items: center; justify-content: center; }
+.timer-view { width: 100%; display: grid; place-items: center; }
+.timer-view:has(.countdown) { position: absolute; }
+.running .timer-stage-content { height: var(--diameter); flex: none; }
+.running .timer-view:has(.countdown) { position: relative; }
+.running .timer-view:has(.timer-setup) { position: absolute; pointer-events: none; }
+.timer-setup { display: flex; flex-direction: column; gap: clamp(16px, 4.2vh, 38px); width: 100%; }
+.presets { display: flex; gap: clamp(6px, 2vw, 12px); }
+.preset { flex: 1; background: var(--raised); border-radius: 24px; font-size: 16px; letter-spacing: -.025em; height: 41px; font-weight: 500; }
+.sheet .preset { background: var(--raised-2); }
+.preset[aria-pressed=true] { color: black; background: var(--accent); }
+.timer-page .timer-sound { background: var(--raised); }
+.sound-option { width: 100%; justify-content: space-between; border-radius: 0; text-align: left; }
+.sound-option:focus-visible, .switch-timer:focus-visible { outline-offset: -3px; }
+.sound-option::after { left: -16px; }
+.timer-head { height: 36px; flex: none; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 500; letter-spacing: -.03em; }
+.running .timer-stage { gap: clamp(16px, 3vh, 38px); }
+.countdown { width: var(--diameter); height: var(--diameter); position: relative; display: grid; place-items: center; container-type: inline-size; }
+.remaining { display: grid; place-items: center; gap: 1.2cqw; margin-top: 3cqw; }
+.remaining .hero { font-size: 26cqw; font-weight: 165; letter-spacing: -.055em; }
+.remaining .hero.hours { font-size: 18cqw; }
+.ends-at { color: var(--secondary); font-size: clamp(13px, 4.7cqw, 20px); letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
+.second-pulse { position: absolute; inset: 2%; border: 2px solid white; border-radius: 50%; }
+.multiple { --diameter: min(64vw, 36vh, 340px); }
+.other-timers { width: min(100%, 525px); min-height: 60px; max-height: min(40vh,395px); }
+.timer-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--separator); gap: 10px; padding: 8px 0; }
+.switch-timer { font-size: 29px; font-weight: 280; letter-spacing: -.04em; flex: 1; flex-direction: column; gap: 0; align-items: flex-start; }
+.switch-timer small { font-size: 13px; letter-spacing: -.01em; font-weight: 400; color: var(--secondary); }
+@media (min-width: 815px) {
+  .timer-page { --diameter: min(51vh, 48vw, 490px); }
+  .timer-page.multiple { flex-direction: row; gap: min(7vw, 100px); --diameter: min(51vh, 39vw, 490px); }
+  .timer-page .drum { --step: 62px; }
+  .timer-page .unit { font-size: 17px; }
+  .other-timers { max-height: 70vh; }
+}
+@media (max-height: 690px) {
+  .timer-setup, .timer-stage { gap: 18px; }
+  .timer-page { padding-block: 12px; }
+}
+@media (max-height: 580px) {
+  .timer-page { --diameter: min(45vh,70vw); gap: 10px; }
+  .timer-setup, .timer-stage, .running .timer-stage { gap: 12px; }
+  .timer-sound .option { min-height: 42px; }
+  .timer-page .preset { height: 36px; }
+  .timer-page .drum { --step: 38px; }
+  .timer-page.multiple { --diameter: 33vh; }
+}

@@ -25,3 +25,19 @@ export type Watch = {
   laps: number[]
 }
 export type WatchAction = 'start' | 'stop' | 'reset' | 'lap'
+
+export const sounds = ['Chime', 'Ripple', 'Horizon', 'Beacon', 'Silent'] as const
+export type Sound = typeof sounds[number]
+export type Countdown = {
+  id: number
+  durationMs: number
+  remainingMs: number
+  since: number | null
+  sound: Sound
+}
+export type TimerAction = 'pause' | 'resume' | 'cancel'
+export type TimerControls = {
+  timers: Countdown[]
+  create: (durationMs: number, sound: Sound) => Promise<number>
+  control: (id:number, action:TimerAction) => void
+}
