@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Clock
+GenericName=Clock
+Comment=World clocks, alarms, stopwatch and timers
+Exec=clock
+Icon=omarchy-clock
+Terminal=false
+StartupWMClass=omarchy-clock
+Categories=Utility;Clock;
+Keywords=Time;World;Alarms;Timers;Stopwatch;Countdown;StandBy;
