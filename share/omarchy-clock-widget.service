@@ -1,0 +1,12 @@
+[Unit]
+Description=Desktop analog clock
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+ExecStart=/usr/bin/qs -c omarchy-clock-widget
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

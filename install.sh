@@ -17,10 +17,12 @@ bin="$HOME/.local/bin/clock"
 app="$data/applications/omarchy-clock.desktop"
 icon="$data/icons/hicolor/scalable/apps/omarchy-clock.svg"
 unit="$conf/systemd/user/omarchy-clock.service"
+widget="$conf/quickshell/omarchy-clock-widget/shell.qml"
+widget_unit="$conf/systemd/user/omarchy-clock-widget.service"
 binary=src-tauri/target/release/clock
 manifest="$state/installed.sha256"
 
-for command in hyprctl luac python3 systemctl pw-play desktop-file-validate; do
+for command in hyprctl luac python3 systemctl pw-play qs desktop-file-validate; do
     command -v "$command" >/dev/null || { echo "Missing $command" >&2; exit 1; }
 done
 if [[ ! -f "$conf/hypr/hyprland.lua" || ! -f "$conf/hypr/bindings.lua" ]]; then
@@ -32,7 +34,7 @@ if [[ -f "$manifest" ]]; then
     sha256sum --check --quiet --ignore-missing "$manifest"
 else
     [[ $action == install ]] || { echo "No managed installation found." >&2; exit 1; }
-    for file in "$bin" "$app" "$icon" "$unit"; do
+    for file in "$bin" "$app" "$icon" "$unit" "$widget" "$widget_unit"; do
         if [[ -e "$file" || -L "$file" ]]; then
             echo "An unmanaged file already exists at $file" >&2
             exit 1
@@ -69,7 +71,8 @@ install_file() {
 }
 if [[ $action == uninstall ]]; then
     systemctl --user disable --now omarchy-clock.service
-    rm -f -- "$bin" "$icon" "$app" "$unit" "$manifest"
+    if [[ -f "$widget_unit" ]]; then systemctl --user disable --now omarchy-clock-widget.service; fi
+    rm -f -- "$widget" "$widget_unit" "$bin" "$icon" "$app" "$unit" "$manifest"
     systemctl --user daemon-reload
     echo "Clock removed. Your data remains in $data/omarchy-clock."
 else
@@ -81,8 +84,11 @@ else
     install_file 644 share/omarchy-clock.desktop "$app"
     install_file 644 share/omarchy-clock.svg "$icon"
     install_file 644 share/omarchy-clock.service "$unit"
-    sha256sum "$bin" "$app" "$icon" "$unit" > "$manifest"
+    install_file 644 share/DesktopClock.qml "$widget"
+    install_file 644 share/omarchy-clock-widget.service "$widget_unit"
+    sha256sum "$widget" "$widget_unit" "$bin" "$app" "$icon" "$unit" > "$manifest"
     systemctl --user daemon-reload
+    systemctl --user enable --now omarchy-clock-widget.service
     systemctl --user enable omarchy-clock.service
     if ((restart)); then
         systemctl --user restart omarchy-clock.service
