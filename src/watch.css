@@ -1,0 +1,40 @@
+.stopwatch {
+  display: flex; flex-direction: column; padding: 0 var(--gutter);
+  height: 100%; max-width: 680px; margin: auto;
+}
+.watch-control { display: flex; flex-direction: column; }
+.watch-face { position: relative; height: clamp(140px, 35vh, 390px); }
+.watch-readout { display: grid; position: absolute; inset: 0; place-items: center; container-type: inline-size; }
+.watch-time { font-size: min(23cqw, 115px); font-weight: 160; letter-spacing: -.052em; align-self: center; }
+.watch-time[data-long=true] { font-size: min(16.5cqw, 95px); }
+.action-pair { display: flex; justify-content: space-between; align-items: center; padding: 0 1px; width: 100%; }
+.lap-list { flex: 1; min-height: 0; margin-top: clamp(22px, 4.5vh, 52px); position: relative; padding-bottom: 20px; }
+.lap-row {
+  border-top: 1px solid var(--separator); display: flex; align-items: center;
+  justify-content: space-between; letter-spacing: -.025em;
+  font-size: clamp(17px, 4vw, 21px); height: clamp(48px, 7.6vh, 72px);
+}
+.lap-row.fastest { color: var(--fastest); }
+.lap-row.slowest { color: var(--danger); }
+.is-dial .watch-face { height: clamp(164px, 46vh, 530px); margin: 2.5vh auto 1.5vh; width: 100%; }
+.stop-dial { width: 100%; height: 100%; position: absolute; inset: 0; }
+.stop-dial .sweep-hand { transform-origin: 160px 160px; }
+.stop-dial .mini-hand { transform-origin: 160px 98px; }
+.is-dial .watch-time { font-size: min(6cqw, 2.9vh); font-weight: 400; transform: translateY(min(6.8vh,13cqw)); }
+.is-dial .watch-time[data-long=true] { font-size: min(4.3cqw, 2.3vh); }
+@media (min-width: 1080px), (min-width: 840px) and (max-height: 830px) {
+  .stopwatch { max-width: 1430px; flex-direction: row; gap: min(8vw, 100px); align-items: center; justify-content: center; }
+  .watch-control { flex: 1; max-width: 600px; min-width: 0; }
+  .stopwatch:not(.started) .watch-control { max-width: min(68vw, 800px); }
+  .watch-face { height: min(38vh, 430px); }
+  .is-dial .watch-face { height: min(54vh, 540px); margin-block: 0 26px; }
+  .watch-control .action-pair { width: min(100%, 490px); margin: auto; }
+  .lap-list { flex: .85; height: min(62vh, 610px); margin-top: 0; }
+  .stopwatch:not(.started) .lap-list { position: absolute; right: var(--gutter); width: min(34vw,520px); pointer-events:none; }
+  .watch-time { font-size: min(23cqw, 20vh); }
+}
+@media (max-height: 560px) {
+  .watch-face { height: 32vh; }
+  .is-dial .watch-face { height: 38vh; }
+  .lap-list { margin-top: 16px; }
+}

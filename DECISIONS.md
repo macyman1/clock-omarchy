@@ -22,3 +22,9 @@
 - Bundle 418 public-domain IANA zone.tab city entries and UTC. Regenerate with `node scripts/zones.mjs`. Use Intl for offsets on the selected date and preserve non-integer hours. A few familiar city aliases lead to their representative IANA zone. The initial list is London, New York and Tokyo. Day faces use local 06:00–17:59 and invert at night, with no location or sunrise service.
 - The large analog face uses a 202-unit SVG with an explicit transform origin. Negative viewBox coordinates displaced the hands on this WebKit build. Checked both sizes after correcting this.
 - Use draggable city rows with Edit buttons and Alt+Arrow keys as alternatives. Verified a pointer reorder, a sheet flick, search for Kathmandu (+15 minutes from India), F/Escape, fullscreen state and 460×740, 950×1050 and 1920×1080 output. StandBy is always digital for distance reading. Fit the clock and list side by side on wide windows.
+
+## 4 · Stopwatch
+
+- Display elapsed time with a static tabular readout. Only the DOM text and needle transforms are updated while running. The dial shows 60 seconds, a 30-minute subdial and the current lap hand.
+- Keep split timestamps, derive individual laps by subtraction, and rank only completed laps. Ties with no distinct fastest and slowest stay white. Stop preserves the current split, Start continues it, and Reset is available when stopped. Bound storage to 1,000 laps.
+- Checked Start, Lap, Stop, Reset, the face toggle and red/green rankings using real keyboard input. Portrait tiles keep the laps beneath the controls. Wide landscape windows put them to the right.

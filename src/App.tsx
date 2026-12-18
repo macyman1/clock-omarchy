@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react'
-import { Clock3, AlarmClock, Maximize2, Settings, Timer } from 'lucide-react'
+import { Clock3, AlarmClock, Maximize2, Settings, Timer, Gauge, Binary } from 'lucide-react'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { isTauri } from '@tauri-apps/api/core'
 import { tabs, defaults, type Tab } from './model'
 import { fade, IconButton, Press, smooth, snappy, UIContext, useKeys, useUI } from './ui'
 import { Preferences } from './Settings'
 import { Clock } from './Clock'
+import { Stopwatch } from './Stopwatch'
+import { usePrototype } from './prototype'
 import { useFullscreen } from './time'
 
 function CountdownIcon() {
@@ -17,10 +19,13 @@ function CountdownIcon() {
 const icons = [Clock3, AlarmClock, Timer, CountdownIcon]
 
 function Navigation({ tab, choose, preferences }: { tab: Tab, choose: (t: Tab) => void, preferences: () => void }) {
-  const { reduced, setStandby } = useUI()
+  const { reduced, setStandby, settings, update } = useUI()
   return <header className="topbar">
     {tab === 'Clock' && <IconButton className="expand" label="StandBy (F)" onClick={() => setStandby(true)}>
       <Maximize2 size={20} strokeWidth={1.65} />
+    </IconButton>}
+    {tab === 'Stopwatch' && <IconButton className="expand" label={settings.dial ? 'Digital stopwatch (A)' : 'Analog stopwatch (A)'} onClick={() => update({dial:!settings.dial})}>
+      {settings.dial ? <Binary size={22} strokeWidth={1.6} /> : <Gauge size={22} strokeWidth={1.6} />}
     </IconButton>}
     <div className="tabbar" role="tablist" aria-label="Clock tools"
       onKeyDown={e => {
@@ -56,6 +61,7 @@ const panels = {
 }
 
 export function App() {
+  const {watch, onWatch} = usePrototype()
   const [settings, setSettings] = useState(defaults)
   const [{tab,direction}, setTab] = useState<{tab:Tab, direction:number}>({tab:'Clock', direction:1})
   const [modalCount, setModalCount] = useState(0)
@@ -93,7 +99,7 @@ export function App() {
             <motion.div key={tab} className="screen" variants={panels}
               custom={reduced ? 0 : direction} transition={reduced ? fade : smooth}
               initial="enter" animate="active" exit="exit">
-              {tab === 'Clock' ? <Clock /> : <h1>{tab}</h1>}
+              {tab === 'Clock' ? <Clock /> : tab === 'Stopwatch' ? <Stopwatch watch={watch} onWatch={onWatch} /> : <h1>{tab}</h1>}
             </motion.div>
           </AnimatePresence>
         </main>

@@ -18,3 +18,10 @@ export const defaults: Settings = {
   dial: false,
   cities: ['Europe/London', 'America/New_York', 'Asia/Tokyo'],
 }
+
+export type Watch = {
+  elapsedMs: number
+  since: number | null
+  laps: number[]
+}
+export type WatchAction = 'start' | 'stop' | 'reset' | 'lap'

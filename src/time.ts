@@ -60,3 +60,11 @@ export function useFullscreen(active: boolean) {
     return () => { canceled = true; restore() }
   }, [active])
 }
+
+export const monotonicNow = () => performance.now()
+
+export function stopwatchText(ms: number) {
+  const cs = Math.floor(Math.max(0,ms) / 10)
+  const hours = Math.floor(cs / 360000)
+  return (hours ? two(hours) + ':' : '') + two(Math.floor(cs / 6000) % 60) + ':' + two(Math.floor(cs / 100) % 60) + '.' + two(cs % 100)
+}
