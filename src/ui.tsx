@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useDragControls, useIsPresent, type HTMLMotionProps } from 'motion/react'
 import { createPortal } from 'react-dom'
-import { type Settings, defaults } from './model'
+import { type Settings, type Sound, defaults } from './model'
 
 export const smooth = { type: 'spring', duration: .5, bounce: 0 } as const
 export const snappy = { type: 'spring', duration: .4, bounce: .15 } as const
@@ -10,6 +10,7 @@ export const fade = { duration: .15, ease: 'easeOut' } as const
 export const slide = { duration: .42, ease: [.32, .72, 0, 1] } as const
 
 type UI = {
+  preview: (s: Sound) => void
   settings: Settings
   update: (change: Partial<Settings>) => void
   reduced: boolean
@@ -19,7 +20,7 @@ type UI = {
 }
 
 export const UIContext = createContext<UI>({
-  settings: defaults, update: () => {}, reduced: false, modal: () => {},
+  preview: () => {}, settings: defaults, update: () => {}, reduced: false, modal: () => {},
   standby: false, setStandby: () => {}
 })
 export const useUI = () => useContext(UIContext)

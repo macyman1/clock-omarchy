@@ -61,7 +61,11 @@ export function useFullscreen(active: boolean) {
   }, [active])
 }
 
-export const monotonicNow = () => performance.now()
+let offset = 0
+export function syncMonotonic(boot: number) {
+  offset = boot - performance.now()
+}
+export const monotonicNow = () => performance.now() + offset
 
 export function stopwatchText(ms: number) {
   const cs = Math.floor(Math.max(0,ms) / 10)

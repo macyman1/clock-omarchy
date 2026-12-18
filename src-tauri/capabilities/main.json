@@ -2,5 +2,5 @@
   "identifier": "main",
   "description": "Only the local Clock view may control its own window.",
   "windows": ["main"],
-  "permissions": ["core:window:allow-close", "core:window:allow-set-fullscreen", "core:window:allow-is-fullscreen"]
+  "permissions": ["allow-follow", "allow-engine", "allow-frame-sample", "core:window:allow-close", "core:window:allow-set-fullscreen", "core:window:allow-is-fullscreen"]
 }

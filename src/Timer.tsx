@@ -96,9 +96,10 @@ function TimerSetup({seconds, set, sound, choose}: {
 }
 
 export function Timers({ timers, control, create }: TimerControls) {
-  const { reduced } = useUI()
-  const [seconds, set] = useState(300)
-  const [sound, choose] = useState<Sound>('Chime')
+  const { reduced, settings, update } = useUI()
+  const { timerSeconds:seconds, timerSound:sound } = settings
+  const set = (timerSeconds:number) => update({timerSeconds})
+  const choose = (timerSound:Sound) => update({timerSound})
   const [selected, select] = useState<number>()
   const [adding, add] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -109,8 +110,8 @@ export function Timers({ timers, control, create }: TimerControls) {
     if (!seconds || busy) return
     setBusy(true)
     try {
-      select(await create(seconds * 1000, sound))
-      add(false)
+      const id = await create(seconds * 1000, sound)
+      if (id) { select(id); add(false) }
     } finally { setBusy(false) }
   }
   const toggle = () => timer ? control(timer.id,paused ? 'resume' : 'pause') : void start()

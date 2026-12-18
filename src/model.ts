@@ -7,6 +7,8 @@ export type Settings = {
   seconds: boolean
   analog: boolean
   dial: boolean
+  timerSeconds: number
+  timerSound: Sound
   cities: string[]
 }
 
@@ -16,6 +18,8 @@ export const defaults: Settings = {
   seconds: true,
   analog: false,
   dial: false,
+  timerSeconds: 300,
+  timerSound: 'Chime',
   cities: ['Europe/London', 'America/New_York', 'Asia/Tokyo'],
 }
 

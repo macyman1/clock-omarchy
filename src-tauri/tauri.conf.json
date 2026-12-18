@@ -6,7 +6,7 @@
   "app": {
     "windows": [{
       "label": "main", "title": "Clock", "width": 460, "height": 740,
-      "minWidth": 340, "minHeight": 460, "decorations": false, "center": true,
+      "minWidth": 340, "minHeight": 460, "decorations": false, "visible": false, "center": true,
       "backgroundColor": "#000000", "transparent": false, "dragDropEnabled": false
     }],
     "security": {

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/
 import { Clock3, AlarmClock, Maximize2, Settings, Timer, Gauge, Binary } from 'lucide-react'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { isTauri } from '@tauri-apps/api/core'
-import { tabs, defaults, type Tab } from './model'
+import { tabs, type Tab } from './model'
 import { fade, IconButton, Press, smooth, snappy, UIContext, useKeys, useUI } from './ui'
 import { Preferences } from './Settings'
 import { Clock } from './Clock'
@@ -11,7 +11,7 @@ import { Stopwatch } from './Stopwatch'
 import { Timers } from './Timer'
 import { Alarms } from './Alarm'
 import { AlertView } from './Alert'
-import { usePrototype } from './prototype'
+import { useEngine } from './engine'
 import { useFullscreen } from './time'
 
 function CountdownIcon() {
@@ -64,8 +64,7 @@ const panels = {
 }
 
 export function App() {
-  const {watch, onWatch, timer, alarm, alert, act} = usePrototype()
-  const [settings, setSettings] = useState(defaults)
+  const {watch, onWatch, timer, alarm, alert, act, ready, settings, update, error, preview} = useEngine()
   const [{tab,direction}, setTab] = useState<{tab:Tab, direction:number}>({tab:'Clock', direction:1})
   const [modalCount, setModalCount] = useState(0)
   const [prefs, setPrefs] = useState(false)
@@ -89,8 +88,9 @@ export function App() {
     if ((e.ctrlKey && e.key === ',') || e.key === '?') { e.preventDefault(); setPrefs(true) }
     if (!e.altKey && !e.metaKey && !e.ctrlKey && /^[1-4]$/.test(e.key)) choose(tabs[Number(e.key) - 1])
   }, true)
+  if (!ready) return error ? <div role="alert" className="failure">{error}</div> : null
   return <UIContext.Provider value={{
-    settings, update: patch => setSettings(s => ({...s, ...patch})),
+    settings, update, preview,
     reduced, modal, standby, setStandby
   }}>
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'} transition={reduced ? fade : snappy}>
@@ -108,7 +108,8 @@ export function App() {
         </main>
       </motion.div>
       <AnimatePresence>{prefs && <Preferences close={() => setPrefs(false)} />}</AnimatePresence>
-      {alert && <AlertView alert={alert} act={act} />}
+      {error && <div className="failure" role="alert">{error}</div>}
+      {alert && <AlertView key={alert.id} alert={alert} act={act} />}
     </MotionConfig>
   </UIContext.Provider>
 }

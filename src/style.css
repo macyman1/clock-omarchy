@@ -123,3 +123,4 @@ h3 { font-size: 19px; }
   .tab svg { width: 20px; height: 20px; }
 }
 .reduced * { transition-duration: .15s !important; }
+.failure { position: fixed; inset: auto 18px 22px; max-width: 500px; margin: auto; z-index: 20; padding: 16px 20px; border: 1px solid var(--separator); border-radius: 16px; color: white; background: var(--raised); font-size: 15px; text-align: center; overflow-wrap: anywhere; }
